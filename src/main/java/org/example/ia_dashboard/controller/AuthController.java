@@ -41,10 +41,12 @@ public class AuthController {
     public ResponseEntity<?> login(@RequestBody org.example.ia_dashboard.dto.LoginRequest request) {
         User user = userService.findByUsername(request.getUsername());
         if (user != null && passwordEncoder.matches(request.getPassword(), user.getPassword())) {
-            // Note: generateToken signature might have changed in JwtUtils, checking that next
+            // Note: generateToken signature might have changed in JwtUtils, checking that
+            // next
             String token = jwtUtils.generateToken(user.getUsername());
             return ResponseEntity.ok(org.example.ia_dashboard.dto.AuthResponse.builder()
                     .token(token)
+                    .role(user.getRole())
                     .build());
         }
         return ResponseEntity.status(401).body("Invalid credentials");

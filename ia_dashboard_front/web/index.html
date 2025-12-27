@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <base href="/">
+  <meta charset="UTF-8">
+  <title>IA Dashboard</title>
+  <style>
+    body {
+      background: #0F172A;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: sans-serif;
+      color: white;
+    }
+
+    .loader {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #3B82F6;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div style="text-align: center;">
+    <h2 id="loading-title">Initialisation...</h2>
+    <div class="loader" style="margin: 20px auto;"></div>
+    <div id="status" style="font-size: 14px; color: #94A3B8; margin-bottom: 10px;">Chargement des scripts...</div>
+    <div id="error-log"
+      style="font-size: 12px; color: #EF4444; max-width: 80%; margin: 0 auto; display: none; background: rgba(239, 68, 68, 0.1); padding: 10px; border-radius: 8px;">
+    </div>
+  </div>
+  <script>
+    // Update status and error logging
+    const statusEl = document.getElementById('status');
+    const errorLogEl = document.getElementById('error-log');
+    
+    window.addEventListener('error', function(e) {
+      if (e.target.tagName === 'SCRIPT') {
+        errorLogEl.style.display = 'block';
+        errorLogEl.innerText = 'Échec du chargement du script: ' + (e.target.src || 'inconnu');
+      }
+    }, true);
+
+    // Monitoring flutter_bootstrap loading
+    setTimeout(() => {
+      if (statusEl.innerText === 'Chargement des scripts...') {
+        statusEl.innerText = 'Le chargement est plus long que prévu... Veuillez patienter.';
+      }
+    }, 10000);
+  </script>
+  <script src="flutter_bootstrap.js" async
+    onError="document.getElementById('error-log').style.display='block'; document.getElementById('error-log').innerText='Erreur: Impossible de charger flutter_bootstrap.js. Vérifiez votre connexion ou redémarrez le serveur.';"></script>
+</body>
+
+</html>
